@@ -388,6 +388,164 @@
         </label>
 
         <!-- 6. Carmel Tunnels Quick Selector (11.59 / 23.18 / Off) -->
+        <div class="span id="activeTariffPill" class="bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide">
+            תעריף 1 · יום
+          </span>
+          <button id="autoClockBtn" type="button" onclick="enableAutoClockTariff()" class="tactile-btn bg-white/10 hover:bg-white/15 text-white border border-white/10 px-2.5 py-1 rounded-full text-[11px] font-semibold">
+            🕒 אוטומטי לפי שעון
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented Tariff Selector (1 / 2 / 3) -->
+      <div class="bg-[#0B0D11] p-1 rounded-2xl border border-white/10 grid grid-cols-3 gap-1">
+        <button type="button" data-rate="1" onclick="selectManualTariff(1)" class="rate-btn tactile-btn py-2 px-2 rounded-xl bg-amber-500 text-[#0B0F19] font-extrabold text-xs">
+          תעריף 1 (יום)
+        </button>
+        <button type="button" data-rate="2" onclick="selectManualTariff(2)" class="rate-btn tactile-btn py-2 px-2 rounded-xl text-slate-400 hover:text-white font-semibold text-xs">
+          תעריף 2 (לילה)
+        </button>
+        <button type="button" data-rate="3" onclick="selectManualTariff(3)" class="rate-btn tactile-btn py-2 px-2 rounded-xl text-slate-400 hover:text-white font-semibold text-xs">
+          תעריף 3 (שבת)
+        </button>
+      </div>
+
+      <!-- Primary High-Contrast Fare Readout (Base Meter Fare) -->
+      <div class="py-2 text-center space-y-1">
+        <div class="flex items-center justify-center gap-2 text-[11px] font-medium tracking-wider text-slate-400">
+          <span id="fareHeaderTitle">מונה נסיעה · תעריף 1 (יום)</span>
+          <span class="text-slate-600">•</span>
+          <span id="rateBreakdownCaption" class="tabular-nums text-amber-400/90 font-semibold">פתיחה ₪12.46 · ₪1.95/ק״מ</span>
+        </div>
+        <div id="mainFareDisplay" class="tabular-nums text-[46px] sm:text-[54px] leading-none font-black text-white tracking-tight py-1" dir="ltr">
+          ₪12.46
+        </div>
+        <div id="clockStatusLine" class="text-[11px] font-medium text-slate-400 tabular-nums">
+          בודק שעון ותעריף פעיל...
+        </div>
+      </div>
+
+      <!-- Telemetry Strip -->
+      <div class="cockpit-subpanel py-3 px-2 grid grid-cols-3 divide-x divide-x-reverse divide-white/10 text-center">
+        <div class="px-2">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">מרחק</div>
+          <div id="distanceReadout" class="tabular-nums text-sm sm:text-base font-bold text-white mt-0.5" dir="ltr">0.00 ק״מ</div>
+        </div>
+        <div class="px-2">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">זמן</div>
+          <div id="durationReadout" class="tabular-nums text-sm sm:text-base font-bold text-white mt-0.5" dir="ltr">00:00 דק׳</div>
+        </div>
+        <div class="px-2">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">מהירות</div>
+          <div id="speedReadout" class="tabular-nums text-sm sm:text-base font-bold text-white mt-0.5" dir="ltr">0 קמ״ש</div>
+        </div>
+      </div>
+
+      <!-- Driver Meter Action Controls -->
+      <div class="space-y-2 pt-0.5">
+        <button id="startRideBtn" type="button" onclick="startMeter()" class="tactile-btn w-full h-12 rounded-2xl bg-amber-500 hover:bg-amber-400 text-[#0B0F19] font-extrabold text-sm sm:text-base shadow-md shadow-amber-500/20 flex items-center justify-center gap-2">
+          <span>▶ התחל נסיעה</span>
+        </button>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button id="pauseRideBtn" type="button" onclick="togglePauseMeter()" disabled class="tactile-btn h-10 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs border border-white/10">
+            ⏸ השהה
+          </button>
+          <button type="button" onclick="finishAndSaveRide()" class="tactile-btn h-10 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold text-xs border border-emerald-500/30">
+            ⏹ סיים נסיעה
+          </button>
+          <button type="button" onclick="resetMeter()" class="tactile-btn h-10 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-semibold text-xs border border-white/10">
+            ↺ איפוס
+          </button>
+        </div>
+      </div>
+
+      <!-- Manual Fixed Fare Override Strip -->
+      <div class="cockpit-subpanel px-3.5 py-2.5 flex items-center justify-between gap-3">
+        <label for="manualAmountInput" class="text-xs font-semibold text-slate-200">סכום מוסכם / ידני לפני תוספות (₪)</label>
+        <div class="flex items-center gap-1.5">
+          <input id="manualAmountInput" type="number" min="0" step="0.5" placeholder="מונה אוטומטי" oninput="recalculateAll()"
+            class="w-28 h-8 px-2.5 bg-[#111318] border border-white/15 rounded-xl text-center font-bold text-xs text-white placeholder:text-slate-500 outline-none focus:border-amber-500 tabular-nums" dir="ltr" />
+          <button id="clearManualBtn" type="button" onclick="clearManualFare()" title="נקה סכום ידני" class="hidden tactile-btn w-7 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 text-xs font-bold">✕</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ADD-ONS, TIP & SPLIT PAYMENT CARD ==================== -->
+    <section aria-label="תוספות רשמיות, טיפ וחלוקת תשלום" class="flagship-surface p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-600">תעריפי משרד התחבורה 2026</div>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#0B0F19] tracking-tight">תוספות, טיפ וחלוקת תשלום</h2>
+        </div>
+        <button type="button" onclick="resetAddonsAndTip()" class="tactile-btn text-xs font-semibold text-[#667085] hover:text-[#0B0F19] bg-[#F7F8FA] border border-[#E5E7EB] px-3 py-1.5 rounded-full">
+          נקה תוספות
+        </button>
+      </div>
+
+      <!-- Statutory & Toll Add-on Toggles -->
+      <div class="space-y-2">
+        <!-- 1. Phone Booking Surcharge -->
+        <label class="recessed-field px-4 py-3 flex items-center justify-between gap-3 cursor-pointer select-none">
+          <div class="flex items-center gap-3 min-w-0">
+            <input id="addonPhone" type="checkbox" onchange="recalculateAll()" class="w-5 h-5 rounded-md accent-amber-500 cursor-pointer shrink-0" />
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-[#0B0F19]">שיחת טלפונית</div>
+              <div class="text-[11px] font-medium text-[#667085]">תוספת הזמנה קבועה (צו הפיקוח על מחירי מצרכים ושירותים)</div>
+            </div>
+          </div>
+          <span class="tabular-nums text-sm font-extrabold text-[#0B0F19] shrink-0" dir="ltr">₪ 5.78</span>
+        </label>
+
+        <!-- 2. Ben Gurion Airport Exit -->
+        <label class="recessed-field px-4 py-3 flex items-center justify-between gap-3 cursor-pointer select-none">
+          <div class="flex items-center gap-3 min-w-0">
+            <input id="addonBenGurion" type="checkbox" onchange="recalculateAll()" class="w-5 h-5 rounded-md accent-amber-500 cursor-pointer shrink-0" />
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-[#0B0F19]">יציאה מנתב״ג</div>
+              <div class="text-[11px] font-medium text-[#667085]">תוספת יציאה משדה התעופה בן גוריון</div>
+            </div>
+          </div>
+          <span class="tabular-nums text-sm font-extrabold text-[#0B0F19] shrink-0" dir="ltr">₪ 5.00</span>
+        </label>
+
+        <!-- 3. Ramon / Haifa Airport Exit -->
+        <label class="recessed-field px-4 py-3 flex items-center justify-between gap-3 cursor-pointer select-none">
+          <div class="flex items-center gap-3 min-w-0">
+            <input id="addonRamonHaifa" type="checkbox" onchange="recalculateAll()" class="w-5 h-5 rounded-md accent-amber-500 cursor-pointer shrink-0" />
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-[#0B0F19]">רמון / חיפה</div>
+              <div class="text-[11px] font-medium text-[#667085]">תוספת יציאה מנמל תעופה רמון או חיפה</div>
+            </div>
+          </div>
+          <span class="tabular-nums text-sm font-extrabold text-[#0B0F19] shrink-0" dir="ltr">₪ 2.00</span>
+        </label>
+
+        <!-- 4. Highway 6 Full -->
+        <label class="recessed-field px-4 py-3 flex items-center justify-between gap-3 cursor-pointer select-none">
+          <div class="flex items-center gap-3 min-w-0">
+            <input id="addonRoad6Full" type="checkbox" onchange="handleRoad6Toggle('full')" class="w-5 h-5 rounded-md accent-amber-500 cursor-pointer shrink-0" />
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-[#0B0F19]">כביש 6 מלא</div>
+              <div class="text-[11px] font-medium text-[#667085]">אגרת נסיעה מלאה בכביש חוצה ישראל (במעבר בפועל)</div>
+            </div>
+          </div>
+          <span class="tabular-nums text-sm font-extrabold text-[#0B0F19] shrink-0" dir="ltr">₪ 19.48</span>
+        </label>
+
+        <!-- 5. Highway 6 Section 18 -->
+        <label class="recessed-field px-4 py-3 flex items-center justify-between gap-3 cursor-pointer select-none">
+          <div class="flex items-center gap-3 min-w-0">
+            <input id="addonRoad6Sec18" type="checkbox" onchange="handleRoad6Toggle('sec18')" class="w-5 h-5 rounded-md accent-amber-500 cursor-pointer shrink-0" />
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-[#0B0F19]">כביש 6 קטע 18</div>
+              <div class="text-[11px] font-medium text-[#667085]">אגרת מקטע 18 (עירון – עין תות, במעבר בפועל)</div>
+            </div>
+          </div>
+          <span class="tabular-nums text-sm font-extrabold text-[#0B0F19] shrink-0" dir="ltr">₪ 7.48</span>
+        </label>
+
+        <!-- 6. Carmel Tunnels Quick Selector (11.59 / 23.18 / Off) -->
         <div class="recessed-field p-4 space-y-2.5">
           <div class="flex items-center justify-between">
             <div>
