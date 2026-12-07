@@ -480,6 +480,342 @@
       </div>
     </section>
 
+   <!-- ==================== MANUAL DISTANCE & TIME CALCULATOR + ADD-ONS (₪ / NO TIP / NO SPLIT) ==================== -->
+<section id="manualDistanceTimeSection" aria-label="חישוב נסיעה לפי מרחק וזמן" class="flagship-surface p-5 space-y-4">
+  <div class="flex items-center justify-between gap-2">
+    <div>
+      <div class="text-[11px] font-bold uppercase tracking-wider text-amber-600">חישוב ידני ללא מיקום</div>
+      <h2 class="text-base sm:text-lg font-extrabold text-[#0B0F19] tracking-tight">חישוב נסיעה לפי מרחק וזמן</h2>
+    </div>
+    <span class="tabular-nums text-xs font-extrabold px-3 py-1.5 rounded-full bg-[#F7F8FA] border border-[#E5E7EB] text-[#0B0F19]" dir="ltr">
+      פתיחה ₪12.46
+    </span>
+  </div>
+
+  <!-- Auto Clock Tariff Status + Holiday Toggle + Manual Override -->
+  <div class="recessed-field p-3.5 space-y-2.5">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+        <span id="manualAutoTariffBadge" class="text-xs font-extrabold text-[#0B0F19]">אוטומטי לפי שעה · תעריף 1</span>
+      </div>
+      <button id="manualAutoClockBtn" type="button" onclick="enableManualAutoClock()"
+        class="tactile-btn text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#0B0F19] text-white">
+        🕒 אוטומטי לפי שעון
+      </button>
+    </div>
+
+    <div id="manualSecondPrecisionInfo" class="text-[11px] font-medium text-[#475467] tabular-nums">
+      מעבר מדויק על השנייה (למשל 20:59:59 תעריף 1, 21:00:00 תעריף 2 · 05:59:59 תעריף 2, 06:00:00 תעריף 1)
+    </div>
+
+    <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#E5E7EB]">
+      <label class="flex items-center gap-2 text-xs font-bold text-[#0B0F19] cursor-pointer select-none">
+        <input id="manualHolidayToggle" type="checkbox" onchange="recalculateManualDistanceTime()"
+          class="w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+        <span>חג / ערב חג (כללי שבת/חג)</span>
+      </label>
+
+      <div class="flex items-center gap-1">
+        <button type="button" data-mrate="1" onclick="selectManualCalcTariff(1)"
+          class="mrate-btn tactile-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-500 text-[#0B0F19]">
+          תעריף 1
+        </button>
+        <button type="button" data-mrate="2" onclick="selectManualCalcTariff(2)"
+          class="mrate-btn tactile-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-[#E5E7EB] text-[#475467]">
+          תעריף 2
+        </button>
+        <button type="button" data-mrate="3" onclick="selectManualCalcTariff(3)"
+          class="mrate-btn tactile-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-[#E5E7EB] text-[#475467]">
+          תעריף 3
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Distance & Time Inputs -->
+  <div class="grid grid-cols-2 gap-3">
+    <div class="recessed-field p-3 space-y-1.5">
+      <label for="manualDistanceKm" class="flex items-center gap-2 text-xs font-bold text-[#0B0F19]">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#0B0F19] inline-block"></span>
+        <span>מרחק (ק״מ)</span>
+      </label>
+      <input id="manualDistanceKm" type="number" min="0" step="0.1" value="20" oninput="recalculateManualDistanceTime()"
+        class="w-full h-10 px-3 bg-white border border-[#E5E7EB] rounded-xl text-sm font-extrabold text-[#0B0F19] tabular-nums outline-none focus:border-amber-500" dir="ltr" />
+    </div>
+
+    <div class="recessed-field p-3 space-y-1.5">
+      <label for="manualDurationMin" class="flex items-center gap-2 text-xs font-bold text-[#0B0F19]">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+        <span>זמן (דקות)</span>
+      </label>
+      <input id="manualDurationMin" type="number" min="0" step="1" value="25" oninput="recalculateManualDistanceTime()"
+        class="w-full h-10 px-3 bg-white border border-[#E5E7EB] rounded-xl text-sm font-extrabold text-[#0B0F19] tabular-nums outline-none focus:border-amber-500" dir="ltr" />
+    </div>
+  </div>
+
+  <!-- Add-ons Checkboxes (V Only - No Tip / No Split) -->
+  <div class="space-y-2 pt-1">
+    <div class="flex items-center justify-between">
+      <span class="text-xs font-extrabold text-[#475467]">תוספות (סמן V)</span>
+      <button type="button" onclick="clearManualDistanceAddons()"
+        class="tactile-btn text-xs font-semibold text-[#667085] hover:text-[#0B0F19] underline">
+        נקה תוספות
+      </button>
+    </div>
+
+    <label class="recessed-field px-4 py-3 flex items-center justify-between gap-3 cursor-pointer select-none">
+      <div class="flex items-center gap-3">
+        <input id="mc_phone" type="checkbox" data-fee="5.78" onchange="recalculateManualDistanceTime()"
+          class="mc-addon w-5 h-5 rounded-md accent-amber-500 cursor-pointer shrink-0" />
+        <div>
+          <div class="text-sm font-bold text-[#0B0F19]">שיחת טלפונית</div>
+          <div class="text-[11px] font-medium text-[#667085]">תוספת הזמנה קבועה</div>
+        </div>
+      </div>
+      <span class="tabular-nums text-sm font-extrabold text-[#0B0F19] shrink-0" dir="ltr">₪ 5.78</span>
+    </label>
+
+    <label class="recessed-field px-4 py-3 flex items-center justify-between gap-3 cursor-pointer select-none">
+      <div class="flex items-center gap-3">
+        <input id="mc_natbag" type="checkbox" data-fee="5.00" onchange="recalculateManualDistanceTime()"
+          class="mc-addon w-5 h-5 rounded-md accent-amber-500 cursor-pointer shrink-0" />
+        <div>
+          <div class="text-sm font-bold text-[#0B0F19]">יציאה מנתב״ג</div>
+          <div class="text-[11px] font-medium text-[#667085]">תוספת יציאה משדה התעופה בן גוריון</div>
+        </div>
+      </div>
+      <span class="tabular-nums text-sm font-extrabold text-[#0B0F19] shrink-0" dir="ltr">₪ 5.00</span>
+    </label>
+
+    <label class="recessed-field px-4 py-3 flex items-center justify-between gap-3 cursor-pointer select-none">
+      <div class="flex items-center gap-3">
+        <input id="mc_ramon_haifa" type="checkbox" data-fee="2.00" onchange="recalculateManualDistanceTime()"
+          class="mc-addon w-5 h-5 rounded-md accent-amber-500 cursor-pointer shrink-0" />
+        <div>
+          <div class="text-sm font-bold text-[#0B0F19]">רמון / חיפה</div>
+          <div class="text-[11px] font-medium text-[#667085]">תוספת יציאה מנמל תעופה רמון או חיפה</div>
+        </div>
+      </div>
+      <span class="tabular-nums text-sm font-extrabold text-[#0B0F19] shrink-0" dir="ltr">₪ 2.00</span>
+    </label>
+
+    <label class="recessed-field px-4 py-3 flex items-center justify-between gap-3 cursor-pointer select-none">
+      <div class="flex items-center gap-3">
+        <input id="mc_kvish6_full" type="checkbox" data-fee="19.48" onchange="mcHandleRoad6('full')"
+          class="mc-addon w-5 h-5 rounded-md accent-amber-500 cursor-pointer shrink-0" />
+        <div>
+          <div class="text-sm font-bold text-[#0B0F19]">כביש 6 מלא</div>
+          <div class="text-[11px] font-medium text-[#667085]">אגרת נסיעה מלאה בכביש חוצה ישראל</div>
+        </div>
+      </div>
+      <span class="tabular-nums text-sm font-extrabold text-[#0B0F19] shrink-0" dir="ltr">₪ 19.48</span>
+    </label>
+
+    <label class="recessed-field px-4 py-3 flex items-center justify-between gap-3 cursor-pointer select-none">
+      <div class="flex items-center gap-3">
+        <input id="mc_kvish6_18" type="checkbox" data-fee="7.48" onchange="mcHandleRoad6('sec18')"
+          class="mc-addon w-5 h-5 rounded-md accent-amber-500 cursor-pointer shrink-0" />
+        <div>
+          <div class="text-sm font-bold text-[#0B0F19]">כביש 6 קטע 18</div>
+          <div class="text-[11px] font-medium text-[#667085]">אגרת מקטע 18 (עירון – עין תות)</div>
+        </div>
+      </div>
+      <span class="tabular-nums text-sm font-extrabold text-[#0B0F19] shrink-0" dir="ltr">₪ 7.48</span>
+    </label>
+
+    <div class="recessed-field p-3.5 space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-bold text-[#0B0F19]">מנהרות הכרמל</span>
+        <span class="text-[11px] font-medium text-[#667085]">סמן V למקטע</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <label class="bg-white border border-[#E5E7EB] rounded-xl px-3 py-2 flex items-center justify-between cursor-pointer select-none">
+          <span class="flex items-center gap-2 text-xs font-bold text-[#0B0F19]">
+            <input id="mc_carmel_1" type="checkbox" data-fee="11.59" onchange="mcHandleCarmel('mc_carmel_1')"
+              class="mc-addon mc-carmel w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+            <span>מקטע בודד</span>
+          </span>
+          <span class="tabular-nums text-xs font-extrabold text-[#0B0F19]" dir="ltr">₪ 11.59</span>
+        </label>
+
+        <label class="bg-white border border-[#E5E7EB] rounded-xl px-3 py-2 flex items-center justify-between cursor-pointer select-none">
+          <span class="flex items-center gap-2 text-xs font-bold text-[#0B0F19]">
+            <input id="mc_carmel_2" type="checkbox" data-fee="23.18" onchange="mcHandleCarmel('mc_carmel_2')"
+              class="mc-addon mc-carmel w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+            <span>שני מקטעים</span>
+          </span>
+          <span class="tabular-nums text-xs font-extrabold text-[#0B0F19]" dir="ltr">₪ 23.18</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Box (Base 12.46 ₪ + Distance/Time + Add-ons Only; No Tip / No Split) -->
+  <div class="cockpit-console p-4 text-white space-y-2">
+    <div class="flex items-center justify-between text-xs text-slate-300">
+      <span>חישוב מונה (פתיחה ₪12.46 + מרחק + זמן)</span>
+      <span id="mcMeterSubtotal" class="tabular-nums font-bold" dir="ltr">₪ 0.00</span>
+    </div>
+    <div class="flex items-center justify-between text-xs text-slate-300">
+      <span>סה״כ תוספות (V)</span>
+      <span id="mcAddonsSubtotal" class="tabular-nums font-bold" dir="ltr">₪ 0.00</span>
+    </div>
+    <div class="flex items-center justify-between pt-2 border-t border-white/10">
+      <span class="text-sm font-bold text-slate-200">סה״כ לתשלום</span>
+      <span id="mcTotalFare" class="tabular-nums text-2xl font-black text-amber-400" dir="ltr">₪ 0.00</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TARIFFS 1, 2, 3 BREAKDOWN CARD (NO HOURS / NO ADD-ONS LIST) ==================== -->
+<section id="tariffsBreakdownCard" aria-label="תעריפי מונה 1, 2, 3" class="flagship-surface p-5 space-y-3">
+  <h2 class="text-base sm:text-lg font-extrabold text-[#0B0F19] tracking-tight">תעריפי מונה</h2>
+  <div class="space-y-2 text-sm">
+    <div class="recessed-field px-4 py-2.5 flex items-center justify-between">
+      <span class="font-extrabold text-[#0B0F19]">תעריף 1</span>
+      <span class="tabular-nums font-bold text-[#475467]" dir="ltr">פתיחה ₪12.46 · ₪1.95/ק״מ</span>
+    </div>
+    <div class="recessed-field px-4 py-2.5 flex items-center justify-between">
+      <span class="font-extrabold text-[#0B0F19]">תעריף 2</span>
+      <span class="tabular-nums font-bold text-[#475467]" dir="ltr">פתיחה ₪12.46 · ₪2.34/ק״מ</span>
+    </div>
+    <div class="recessed-field px-4 py-2.5 flex items-center justify-between">
+      <span class="font-extrabold text-[#0B0F19]">תעריף 3</span>
+      <span class="tabular-nums font-bold text-[#475467]" dir="ltr">פתיחה ₪12.46 · ₪2.73/ק״מ</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const MC_BASE_FARE = 12.46; // ₪ פתיחת מונה קבועה
+  const MC_RATES = {
+    1: { km: 1.95, min: 0.00, label: 'תעריף 1' }, // עדכן תעריף לדקה אם תרצה
+    2: { km: 2.34, min: 0.00, label: 'תעריף 2' },
+    3: { km: 2.73, min: 0.00, label: 'תעריף 3' }
+  };
+
+  let mcAutoClockEnabled = true;
+  let mcSelectedTariff = 1;
+
+  // חישוב תעריף אוטומטי מדויק על השנייה (שניות 00..59)
+  function detectExactSecondTariff(dateObj, isHoliday) {
+    const day = dateObj.getDay(); // 0=ראשון ... 4=חמישי, 5=שישי, 6=שבת
+    const secOfDay = dateObj.getHours() * 3600 + dateObj.getMinutes() * 60 + dateObj.getSeconds();
+
+    const s060000 = 6 * 3600;       // 06:00:00
+    const s160000 = 16 * 3600;      // 16:00:00
+    const s190000 = 19 * 3600;      // 19:00:00
+    const s210000 = 21 * 3600;      // 21:00:00
+    const s230000 = 23 * 3600;      // 23:00:00
+
+    if (isHoliday || day === 6) {
+      // שבת / חג: 06:00:00 עד 18:59:59 תעריף 2; מ-19:00:00 ועד 05:59:59 תעריף 3
+      if (secOfDay >= s060000 && secOfDay < s190000) return 2;
+      return 3;
+    }
+
+    if (day === 5) {
+      // יום שישי: עד 05:59:59 תעריף 3 (מהלילה), 06:00:00–15:59:59 תעריף 1, 16:00:00–20:59:59 תעריף 2, מ-21:00:00 תעריף 3
+      if (secOfDay < s060000) return 3;
+      if (secOfDay < s160000) return 1;
+      if (secOfDay < s210000) return 2;
+      return 3;
+    }
+
+    if (day === 4) {
+      // יום חמישי: עד 05:59:59 תעריף 2, 06:00:00–20:59:59 תעריף 1, 21:00:00–22:59:59 תעריף 2, מ-23:00:00 תעריף 3
+      if (secOfDay < s060000) return 2;
+      if (secOfDay < s210000) return 1;
+      if (secOfDay < s230000) return 2;
+      return 3;
+    }
+
+    // ראשון–רביעי (ימים 0,1,2,3): עד 05:59:59 תעריף 2, 06:00:00–20:59:59 תעריף 1, מ-21:00:00 תעריף 2
+    if (secOfDay < s060000) return 2;
+    if (secOfDay < s210000) return 1;
+    return 2;
+  }
+
+  function enableManualAutoClock() {
+    mcAutoClockEnabled = true;
+    recalculateManualDistanceTime();
+  }
+
+  function selectManualCalcTariff(rateNum) {
+    mcAutoClockEnabled = false;
+    mcSelectedTariff = rateNum;
+    recalculateManualDistanceTime();
+  }
+
+  function mcHandleRoad6(which) {
+    const fullCb = document.getElementById('mc_kvish6_full');
+    const sec18Cb = document.getElementById('mc_kvish6_18');
+    if (which === 'full' && fullCb.checked) sec18Cb.checked = false;
+    if (which === 'sec18' && sec18Cb.checked) fullCb.checked = false;
+    recalculateManualDistanceTime();
+  }
+
+  function mcHandleCarmel(selectedId) {
+    document.querySelectorAll('.mc-carmel').forEach(cb => {
+      if (cb.id !== selectedId && cb.checked) cb.checked = false;
+    });
+    recalculateManualDistanceTime();
+  }
+
+  function clearManualDistanceAddons() {
+    document.querySelectorAll('.mc-addon').forEach(cb => { cb.checked = false; });
+    recalculateManualDistanceTime();
+  }
+
+  function recalculateManualDistanceTime() {
+    const now = new Date();
+    const isHoliday = Boolean(document.getElementById('manualHolidayToggle')?.checked);
+    const detected = detectExactSecondTariff(now, isHoliday);
+    const activeTariff = mcAutoClockEnabled ? detected : mcSelectedTariff;
+
+    document.querySelectorAll('.mrate-btn').forEach(btn => {
+      const r = Number(btn.dataset.mrate);
+      const active = r === activeTariff;
+      btn.className = active
+        ? 'mrate-btn tactile-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-500 text-[#0B0F19]'
+        : 'mrate-btn tactile-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-[#E5E7EB] text-[#475467]';
+    });
+
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+
+    const badgeEl = document.getElementById('manualAutoTariffBadge');
+    if (badgeEl) {
+      badgeEl.textContent = mcAutoClockEnabled
+        ? `אוטומטי לפי שעה (${hh}:${mm}:${ss}) · ${MC_RATES[activeTariff].label}`
+        : `מצב ידני · ${MC_RATES[activeTariff].label}`;
+    }
+
+    const km = Math.max(0, parseFloat(document.getElementById('manualDistanceKm')?.value) || 0);
+    const mins = Math.max(0, parseFloat(document.getElementById('manualDurationMin')?.value) || 0);
+    const rateObj = MC_RATES[activeTariff] || MC_RATES[1];
+
+    const meterSubtotal = MC_BASE_FARE + (km * rateObj.km) + (mins * rateObj.min);
+
+    let addonsSubtotal = 0;
+    document.querySelectorAll('.mc-addon:checked').forEach(cb => {
+      addonsSubtotal += parseFloat(cb.dataset.fee) || 0;
+    });
+
+    const totalFare = meterSubtotal + addonsSubtotal;
+
+    document.getElementById('mcMeterSubtotal').textContent = `₪ ${meterSubtotal.toFixed(2)}`;
+    document.getElementById('mcAddonsSubtotal').textContent = `₪ ${addonsSubtotal.toFixed(2)}`;
+    document.getElementById('mcTotalFare').textContent = `₪ ${totalFare.toFixed(2)}`;
+  }
+
+  recalculateManualDistanceTime();
+  setInterval(recalculateManualDistanceTime, 1000);
+</script>
+ 
+    
     <!-- ==================== 4. ROUTE, FREE ADDRESS ENTRY & COMPACT MAP ==================== -->
     <section aria-label="מסלול וניווט Waze" class="flagship-surface p-5 space-y-4">
       <div class="flex items-center justify-between gap-2">
