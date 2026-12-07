@@ -1561,14 +1561,21 @@
     }
 
     // ==================== INITIALIZATION ====================
-    window.addEventListener('load', () => {
-      initCompactMap();
-      attachAutocomplete('originInput', 'originDropdown', 'origin');
-      attachAutocomplete('destInput', 'destDropdown', 'dest');
+    function applyInitialAutoTariff() {
+  const initialRate = getIsraeliTariffForDate(new Date());
+  updateTariffUI(initialRate, true);
+}
 
-      const initialRate = getIsraeliTariffForDate(new Date());
-      updateTariffUI(initialRate, true);
-      setInterval(tickAutoClockCheck, 15000);
+applyInitialAutoTariff();
+document.addEventListener('DOMContentLoaded', applyInitialAutoTariff);
+
+window.addEventListener('load', () => {
+  applyInitialAutoTariff();
+  try { initCompactMap(); } catch (e) {}
+  try { attachAutocomplete('originInput', 'originDropdown', 'origin'); } catch (e) {}
+  try { attachAutocomplete('destInput', 'destDropdown', 'dest'); } catch (e) {}
+  setInterval(tickAutoClockCheck, 1500);
+
 
       selectCarmelTunnel(0);
       setTipMode('percent');
