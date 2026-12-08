@@ -1075,17 +1075,20 @@ function recalcQuickFare() {
     }
 
     function resetAddonsAndTip() {
-      $('addonPhone').checked = false;
-      $('addonBenGurion').checked = false;
-      $('addonRamonHaifa').checked = false;
-      $('addonRoad6Full').checked = false;
-      $('addonRoad6Sec18').checked = false;
-      selectCarmelTunnel(0);
-      setTipMode('percent');
-      selectTipPercent(0);
-      selectTipShekels(0);
-      showToast('התוספות והטיפ אופסו');
-    }
+  if ($('addonPhone')) $('addonPhone').checked = false;
+  if ($('addonBenGurion')) $('addonBenGurion').checked = false;
+  if ($('addonRamon')) $('addonRamon').checked = false;
+  if ($('addonHaifa')) $('addonHaifa').checked = false;
+  if ($('addonRoad6')) $('addonRoad6').checked = false;
+  if ($('topAddToll')) $('topAddToll').checked = false;
+  if ($('topTollAmount')) $('topTollAmount').value = '';
+  selectCarmelTunnel(0);
+  setTipMode('percent');
+  selectTipPercent(0);
+  selectTipShekels(0);
+  showToast('התוספות והטיפ אופסו');
+}
+
 
     function clearManualFare() {
       $('manualAmountInput').value = '';
