@@ -480,6 +480,158 @@
       </div>
     </section>
 
+<!-- ==================== QUICK FARE CALCULATOR (TIME + KM + ADD-ONS) ==================== -->
+<section id="quickFareCalcCard" aria-label="מחשבון נסיעה מהיר" class="flagship-surface p-5 space-y-4" dir="rtl">
+  <div class="flex items-center justify-between gap-2">
+    <h2 class="text-base sm:text-lg font-extrabold text-[#0B0F19] tracking-tight">מחשבון נסיעה מהיר — זמן ומרחק</h2>
+    <span class="tabular-nums text-[11px] font-bold text-[#667085] bg-[#F7F8FA] border border-[#E5E7EB] px-2.5 py-1 rounded-full" dir="ltr">
+      פתיחה 12.46 ₪
+    </span>
+  </div>
+
+  <div class="grid grid-cols-2 gap-3">
+    <div class="border border-[#E5E7EB] rounded-2xl p-3 bg-white space-y-1.5">
+      <label for="quickKmInput" class="block text-xs font-extrabold text-[#0B0F19]">מרחק (ק״מ)</label>
+      <input id="quickKmInput" type="number" min="0" step="0.1" value="0" oninput="recalcQuickFare()"
+        class="w-full rounded-xl border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-sm font-extrabold text-[#0B0F19] tabular-nums" dir="ltr" />
+    </div>
+    <div class="border border-[#E5E7EB] rounded-2xl p-3 bg-white space-y-1.5">
+      <label for="quickMinInput" class="block text-xs font-extrabold text-[#0B0F19]">זמן נסיעה (דק׳)</label>
+      <input id="quickMinInput" type="number" min="0" step="1" value="0" oninput="recalcQuickFare()"
+        class="w-full rounded-xl border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2 text-sm font-extrabold text-[#0B0F19] tabular-nums" dir="ltr" />
+    </div>
+  </div>
+
+  <div class="space-y-1.5">
+    <div class="text-xs font-extrabold text-[#0B0F19]">תעריף</div>
+    <div class="grid grid-cols-3 gap-2">
+      <button type="button" id="qTariff1" onclick="setQuickTariff(1)"
+        class="q-tariff-btn py-2.5 px-2 rounded-xl border border-[#0B0F19] bg-[#0B0F19] text-white text-xs font-extrabold">תעריף 1</button>
+      <button type="button" id="qTariff2" onclick="setQuickTariff(2)"
+        class="q-tariff-btn py-2.5 px-2 rounded-xl border border-[#E5E7EB] bg-white text-[#0B0F19] text-xs font-extrabold">תעריף 2</button>
+      <button type="button" id="qTariff3" onclick="setQuickTariff(3)"
+        class="q-tariff-btn py-2.5 px-2 rounded-xl border border-[#E5E7EB] bg-white text-[#0B0F19] text-xs font-extrabold">תעריף 3</button>
+    </div>
+  </div>
+
+  <div class="border border-[#E5E7EB] rounded-2xl p-3.5 bg-white space-y-2.5">
+    <div class="text-xs font-extrabold text-[#0B0F19]">תוספות לנסיעה</div>
+    <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19] cursor-pointer">
+      <span class="flex items-center gap-2"><input type="checkbox" id="qAddPhone" onchange="recalcQuickFare()" class="w-4 h-4 rounded" /> שיחת טלפונית</span>
+      <span class="tabular-nums font-extrabold" dir="ltr">5.78 ₪</span>
+    </label>
+    <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19] cursor-pointer">
+      <span class="flex items-center gap-2"><input type="checkbox" id="qAddNtg" onchange="recalcQuickFare()" class="w-4 h-4 rounded" /> יציאה מנתב״ג</span>
+      <span class="tabular-nums font-extrabold" dir="ltr">5.00 ₪</span>
+    </label>
+    <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19] cursor-pointer">
+      <span class="flex items-center gap-2"><input type="checkbox" id="qAddRamonHaifa" onchange="recalcQuickFare()" class="w-4 h-4 rounded" /> רמון / חיפה</span>
+      <span class="tabular-nums font-extrabold" dir="ltr">2.00 ₪</span>
+    </label>
+    <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19] cursor-pointer">
+      <span class="flex items-center gap-2"><input type="checkbox" id="qAddRoad6Full" onchange="recalcQuickFare()" class="w-4 h-4 rounded" /> כביש 6 מלא</span>
+      <span class="tabular-nums font-extrabold" dir="ltr">19.48 ₪</span>
+    </label>
+    <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19] cursor-pointer">
+      <span class="flex items-center gap-2"><input type="checkbox" id="qAddRoad6Sec18" onchange="recalcQuickFare()" class="w-4 h-4 rounded" /> כביש 6 קטע 18</span>
+      <span class="tabular-nums font-extrabold" dir="ltr">7.48 ₪</span>
+    </label>
+    <div class="pt-1 border-t border-[#E5E7EB] space-y-1.5">
+      <div class="text-xs font-extrabold text-[#0B0F19]">מנהרות הכרמל</div>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" id="qCarmel0" onclick="setQuickCarmel(0)"
+          class="q-carmel-btn py-2 px-2 rounded-xl border border-[#0B0F19] bg-[#0B0F19] text-white text-xs font-extrabold">ללא</button>
+        <button type="button" id="qCarmel1" onclick="setQuickCarmel(11.59)"
+          class="q-carmel-btn py-2 px-2 rounded-xl border border-[#E5E7EB] bg-white text-[#0B0F19] text-xs font-extrabold tabular-nums" dir="ltr">11.59 ₪</button>
+        <button type="button" id="qCarmel2" onclick="setQuickCarmel(23.18)"
+          class="q-carmel-btn py-2 px-2 rounded-xl border border-[#E5E7EB] bg-white text-[#0B0F19] text-xs font-extrabold tabular-nums" dir="ltr">23.18 ₪</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rounded-2xl bg-[#0B0F19] text-white p-4 space-y-2 text-xs">
+    <div class="flex items-center justify-between">
+      <span class="text-white/75">עד 10 ק״מ + זמן</span>
+      <span id="qBasePart" class="tabular-nums font-bold" dir="ltr">12.46 ₪</span>
+    </div>
+    <div class="flex items-center justify-between">
+      <span class="text-amber-400 font-bold">מעל 10 ק״מ (+1.84 ₪/ק״מ)</span>
+      <span id="qOver10Part" class="tabular-nums font-extrabold text-amber-400" dir="ltr">0.00 ₪</span>
+    </div>
+    <div class="flex items-center justify-between">
+      <span class="text-white/75">תוספות</span>
+      <span id="qAddonsPart" class="tabular-nums font-bold" dir="ltr">0.00 ₪</span>
+    </div>
+    <div class="pt-2 border-t border-white/15 flex items-center justify-between text-base font-extrabold">
+      <span>סה״כ משוער</span>
+      <span id="qTotalDisplay" class="tabular-nums text-amber-400" dir="ltr">12.46 ₪</span>
+    </div>
+  </div>
+</section>
+
+<script>
+let qTariff = 1;
+let qCarmel = 0;
+
+function setQuickTariff(n) {
+  qTariff = n;
+  [1, 2, 3].forEach(i => {
+    const el = document.getElementById('qTariff' + i);
+    if (!el) return;
+    el.className = i === n
+      ? 'q-tariff-btn py-2.5 px-2 rounded-xl border border-[#0B0F19] bg-[#0B0F19] text-white text-xs font-extrabold'
+      : 'q-tariff-btn py-2.5 px-2 rounded-xl border border-[#E5E7EB] bg-white text-[#0B0F19] text-xs font-extrabold';
+  });
+  recalcQuickFare();
+}
+
+function setQuickCarmel(val) {
+  qCarmel = Number(val) || 0;
+  const map = [[0, 'qCarmel0'], [11.59, 'qCarmel1'], [23.18, 'qCarmel2']];
+  map.forEach(([v, id]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const active = Math.abs(qCarmel - v) < 0.001;
+    el.className = active
+      ? 'q-carmel-btn py-2 px-2 rounded-xl border border-[#0B0F19] bg-[#0B0F19] text-white text-xs font-extrabold tabular-nums'
+      : 'q-carmel-btn py-2 px-2 rounded-xl border border-[#E5E7EB] bg-white text-[#0B0F19] text-xs font-extrabold tabular-nums';
+    if (v === 0) el.removeAttribute('dir'); else el.setAttribute('dir', 'ltr');
+  });
+  recalcQuickFare();
+}
+
+function recalcQuickFare() {
+  const km = Math.max(0, parseFloat(document.getElementById('quickKmInput')?.value) || 0);
+  const mins = Math.max(0, parseFloat(document.getElementById('quickMinInput')?.value) || 0);
+  const rates = {
+    1: { km: 1.95, min: 1.95 },
+    2: { km: 2.34, min: 2.34 },
+    3: { km: 2.73, min: 2.73 }
+  };
+  const r = rates[qTariff] || rates[1];
+  const opening = 12.46;
+  const upTo10Km = Math.min(km, 10) * r.km;
+  const minCost = mins * r.min;
+  const over10Cost = Math.max(0, km - 10) * (r.km + 1.84);
+
+  let addons = qCarmel;
+  if (document.getElementById('qAddPhone')?.checked) addons += 5.78;
+  if (document.getElementById('qAddNtg')?.checked) addons += 5.00;
+  if (document.getElementById('qAddRamonHaifa')?.checked) addons += 2.00;
+  if (document.getElementById('qAddRoad6Full')?.checked) addons += 19.48;
+  if (document.getElementById('qAddRoad6Sec18')?.checked) addons += 7.48;
+
+  const basePlusTime = opening + upTo10Km + minCost;
+  const total = basePlusTime + over10Cost + addons;
+
+  document.getElementById('qBasePart').textContent = `${basePlusTime.toFixed(2)} ₪`;
+  document.getElementById('qOver10Part').textContent = `${over10Cost.toFixed(2)} ₪`;
+  document.getElementById('qAddonsPart').textContent = `${addons.toFixed(2)} ₪`;
+  document.getElementById('qTotalDisplay').textContent = `${total.toFixed(2)} ₪`;
+}
+</script>
+    
+    
 <!-- ==================== TARIFFS 1, 2, 3 TABLE (NO EXAMPLES) ==================== -->
 <section id="tariffsBreakdownCard" aria-label="תעריפי מונה 1, 2, 3" class="flagship-surface p-5 space-y-3">
   <div class="flex items-center justify-between gap-2">
