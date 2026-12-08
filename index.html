@@ -1002,15 +1002,19 @@ function recalcQuickFare() {
     }
 
     function getAddonsTotal() {
-      let sum = 0;
-      if ($('addonPhone').checked) sum += TARIFF_CONFIG.addons.phoneBooking;
-      if ($('addonBenGurion').checked) sum += TARIFF_CONFIG.addons.benGurion;
-      if ($('addonRamonHaifa').checked) sum += TARIFF_CONFIG.addons.ramonHaifa;
-      if ($('addonRoad6Full').checked) sum += TARIFF_CONFIG.addons.road6Full;
-      if ($('addonRoad6Sec18').checked) sum += TARIFF_CONFIG.addons.road6Sec18;
-      sum += carmelTunnelFee;
-      return sum;
-    }
+  let sum = 0;
+  if ($('addonPhone')?.checked) sum += 5.78;
+  if ($('addonBenGurion')?.checked) sum += 5.00;
+  if ($('addonRamon')?.checked) sum += 2.00;
+  if ($('addonHaifa')?.checked) sum += 2.00;
+  if ($('addonRoad6')?.checked) sum += 19.48;
+  sum += carmelTunnelFee;
+  if ($('topAddToll')?.checked) {
+    sum += Math.max(0, parseFloat($('topTollAmount')?.value) || 0);
+  }
+  return sum;
+}
+
 
     function setTipMode(mode) {
       tipMode = mode;
