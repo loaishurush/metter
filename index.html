@@ -630,11 +630,13 @@ function recalcQuickFare() {
   const over10Cost = Math.max(0, km - 10) * (r.km + 1.84);
 
   let addons = qCarmel;
-  if (document.getElementById('qAddPhone')?.checked) addons += 5.78;
+    if (document.getElementById('qAddPhone')?.checked) addons += 5.78;
   if (document.getElementById('qAddNtg')?.checked) addons += 5.00;
-  if (document.getElementById('qAddRamonHaifa')?.checked) addons += 2.00;
-  if (document.getElementById('qAddRoad6Full')?.checked) addons += 19.48;
-  if (document.getElementById('qAddRoad6Sec18')?.checked) addons += 7.48;
+  if (document.getElementById('qAddRamon')?.checked) addons += 2.00;
+  if (document.getElementById('qAddHaifa')?.checked) addons += 2.00;
+  if (document.getElementById('qAddRoad6')?.checked) addons += 19.48;
+  if (document.getElementById('qAddToll')?.checked) addons += Math.max(0, parseFloat(document.getElementById('qTollAmount')?.value) || 0);
+
 
   const basePlusTime = opening + upTo10Km + minCost;
   const total = basePlusTime + over10Cost + addons;
