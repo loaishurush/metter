@@ -514,40 +514,54 @@
     </div>
   </div>
 
-  <div class="border border-[#E5E7EB] rounded-2xl p-3.5 bg-white space-y-2.5">
-    <div class="text-xs font-extrabold text-[#0B0F19]">תוספות לנסיעה</div>
-    <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19] cursor-pointer">
-      <span class="flex items-center gap-2"><input type="checkbox" id="qAddPhone" onchange="recalcQuickFare()" class="w-4 h-4 rounded" /> שיחה טלפונית</span>
-      <span class="tabular-nums font-extrabold" dir="ltr">5.78 ₪</span>
-    </label>
-    <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19] cursor-pointer">
-      <span class="flex items-center gap-2"><input type="checkbox" id="qAddNtg" onchange="recalcQuickFare()" class="w-4 h-4 rounded" /> יציאה מנתב״ג</span>
-      <span class="tabular-nums font-extrabold" dir="ltr">5.00 ₪</span>
-    </label>
-    <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19] cursor-pointer">
-      <span class="flex items-center gap-2"><input type="checkbox" id="qAddRamonHaifa" onchange="recalcQuickFare()" class="w-4 h-4 rounded" /> רמון / חיפה</span>
-      <span class="tabular-nums font-extrabold" dir="ltr">2.00 ₪</span>
-    </label>
-    <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19] cursor-pointer">
-      <span class="flex items-center gap-2"><input type="checkbox" id="qAddRoad6Full" onchange="recalcQuickFare()" class="w-4 h-4 rounded" /> כביש 6 מלא</span>
-      <span class="tabular-nums font-extrabold" dir="ltr">19.48 ₪</span>
-    </label>
-    <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19] cursor-pointer">
-      <span class="flex items-center gap-2"><input type="checkbox" id="qAddRoad6Sec18" onchange="recalcQuickFare()" class="w-4 h-4 rounded" /> כביש 6 קטע 18</span>
-      <span class="tabular-nums font-extrabold" dir="ltr">7.48 ₪</span>
-    </label>
-    <div class="pt-1 border-t border-[#E5E7EB] space-y-1.5">
-      <div class="text-xs font-extrabold text-[#0B0F19]">מנהרות הכרמל</div>
-      <div class="grid grid-cols-3 gap-2">
-        <button type="button" id="qCarmel0" onclick="setQuickCarmel(0)"
-          class="q-carmel-btn py-2 px-2 rounded-xl border border-[#0B0F19] bg-[#0B0F19] text-white text-xs font-extrabold">ללא</button>
-        <button type="button" id="qCarmel1" onclick="setQuickCarmel(11.59)"
-          class="q-carmel-btn py-2 px-2 rounded-xl border border-[#E5E7EB] bg-white text-[#0B0F19] text-xs font-extrabold tabular-nums" dir="ltr">11.59 ₪</button>
-        <button type="button" id="qCarmel2" onclick="setQuickCarmel(23.18)"
-          class="q-carmel-btn py-2 px-2 rounded-xl border border-[#E5E7EB] bg-white text-[#0B0F19] text-xs font-extrabold tabular-nums" dir="ltr">23.18 ₪</button>
-      </div>
+<div class="border border-[#E5E7EB] rounded-2xl p-3.5 bg-white space-y-2.5">
+  <div class="text-xs font-extrabold text-[#0B0F19]">תוספות לנסיעה</div>
+
+  <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19]">
+    <span class="flex items-center gap-2"><input type="checkbox" id="qAddPhone" onchange="calcQuickFare()" class="w-4 h-4 accent-[#0B0F19]">שיחה טלפונית</span>
+    <span class="tabular-nums font-extrabold" dir="ltr">5.78 ₪</span>
+  </label>
+
+  <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19]">
+    <span class="flex items-center gap-2"><input type="checkbox" id="qAddNtg" onchange="calcQuickFare()" class="w-4 h-4 accent-[#0B0F19]">יציאה מנתב"ג</span>
+    <span class="tabular-nums font-extrabold" dir="ltr">5.00 ₪</span>
+  </label>
+
+  <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19]">
+    <span class="flex items-center gap-2"><input type="checkbox" id="qAddRamon" onchange="calcQuickFare()" class="w-4 h-4 accent-[#0B0F19]">רמון</span>
+    <span class="tabular-nums font-extrabold" dir="ltr">2.00 ₪</span>
+  </label>
+
+  <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19]">
+    <span class="flex items-center gap-2"><input type="checkbox" id="qAddHaifa" onchange="calcQuickFare()" class="w-4 h-4 accent-[#0B0F19]">נמל חיפה</span>
+    <span class="tabular-nums font-extrabold" dir="ltr">2.00 ₪</span>
+  </label>
+
+  <label class="flex items-center justify-between gap-2 text-xs font-bold text-[#0B0F19]">
+    <span class="flex items-center gap-2"><input type="checkbox" id="qAddRoad6" onchange="calcQuickFare()" class="w-4 h-4 accent-[#0B0F19]">כביש 6</span>
+    <span class="tabular-nums font-extrabold" dir="ltr">19.48 ₪</span>
+  </label>
+
+  <div class="pt-1.5 border-t border-[#E5E7EB] space-y-1.5">
+    <div class="text-xs font-extrabold text-[#0B0F19]">מנהרות הכרמל</div>
+    <div class="grid grid-cols-3 gap-2">
+      <button type="button" id="qCarmel0" onclick="setQuickCarmel(0)" class="q-carmel-btn py-2 px-2 rounded-xl border border-[#0B0F19] bg-[#0B0F19] text-white text-xs font-extrabold">ללא</button>
+      <button type="button" id="qCarmel1" onclick="setQuickCarmel(11.59)" class="q-carmel-btn py-2 px-2 rounded-xl border border-[#E5E7EB] bg-white text-[#0B0F19] text-xs font-extrabold" dir="ltr">11.59 ₪</button>
+      <button type="button" id="qCarmel2" onclick="setQuickCarmel(23.18)" class="q-carmel-btn py-2 px-2 rounded-xl border border-[#E5E7EB] bg-white text-[#0B0F19] text-xs font-extrabold" dir="ltr">23.18 ₪</button>
     </div>
   </div>
+
+  <div class="pt-1.5 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
+    <label class="flex items-center gap-2 text-xs font-bold text-[#0B0F19]">
+      <input type="checkbox" id="qAddToll" onchange="toggleQuickToll()" class="w-4 h-4 accent-[#0B0F19]">כביש אגרה
+    </label>
+    <div id="qTollBox" class="hidden flex items-center gap-1.5">
+      <input type="number" id="qTollAmount" inputmode="decimal" step="0.1" min="0" placeholder="0.00" oninput="calcQuickFare()" class="w-24 h-8 px-2 rounded-lg border border-[#E5E7EB] text-xs font-extrabold text-left tabular-nums" dir="ltr">
+      <span class="text-xs font-extrabold text-[#0B0F19]">₪</span>
+    </div>
+  </div>
+</div>
+
 
   <div class="rounded-2xl bg-[#0B0F19] text-white p-4 space-y-2 text-xs">
     <div class="flex items-center justify-between">
