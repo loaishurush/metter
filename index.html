@@ -908,8 +908,8 @@ function recalcQuickFare() {
 
     // ==================== AUTOMATIC CLOCK TARIFF DETECTION ====================
     function getIsraeliTariffForDate(now = new Date()) {
-  const day = now.getDay(); // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
-  const hour = now.getHours();
+  const day = now.getDay(); // 0=ראשון, 1=שני, 2=שלישי, 3=רביעי, 4=חמישי, 5=שישי, 6=שבת
+  const hour = now.getHours(); // 0 עד 23
 
   // תעריף 1 (יום)
   if (day >= 0 && day <= 4 && hour >= 6 && hour < 21) return 1; // א'-ה' 06:00–20:59
@@ -917,13 +917,16 @@ function recalcQuickFare() {
 
   // תעריף 3 (לילות חמישי-ראשון ושבת מ-19:00)
   if (day === 4 && hour >= 23) return 3; // חמישי 23:00–23:59
+  if (day === 5 && hour < 6) return 3;   // שישי 00:00–05:59 (המשך ליל חמישי)
   if (day === 5 && hour >= 21) return 3; // שישי 21:00–23:59
+  if (day === 6 && hour < 6) return 3;   // שבת 00:00–05:59 (המשך ליל שישי)
   if (day === 6 && hour >= 19) return 3; // שבת 19:00–23:59
-  if (day === 0 && hour < 6) return 3;  // ראשון 00:00–05:59 (המשך מוצ"ש)
+  if (day === 0 && hour < 6) return 3;   // ראשון 00:00–05:59 (המשך מוצ"ש)
 
-  // תעריף 2 (לילה / שבת עד 19:00 / שישי 16:00–21:00 / חמישי 21:00–23:00)
+  // תעריף 2 (כל שאר השעות)
   return 2;
 }
+
 
 
     function updateTariffUI(tariffNum, autoMode) {
